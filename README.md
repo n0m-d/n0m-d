@@ -1,5 +1,6 @@
 ## Hi 👾
 
+<img width="100%" src="https://raw.githubusercontent.com/n0m-d/n0m-d/output/hud.svg" alt="Monochrome sci-fi HUD banner showing this account's GitHub contribution activity" />
 
 <!-- graph -->
 <picture>
