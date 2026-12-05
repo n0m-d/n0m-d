@@ -16,12 +16,22 @@ jobs:
         timeout-minutes: 20
 
         steps:
+            - uses: actions/checkout@v4
+
             - name: generate contribution graph SVGs
               uses: abozanona/pacman-contribution-graph@main
               with:
                   github_user_name: ${{ github.repository_owner }}
                   # Comma-separated list of game names to generate. Default: pacman
                   games: 'pacman,breakout,bomberman,galaga'
+
+            - name: test HUD banner script
+              run: python3 .github/scripts/test_art.py
+
+            - name: generate HUD banner SVG
+              run: python3 .github/scripts/art.py ${{ github.repository_owner }} dist/hud.svg
+              env:
+                  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
             # Push the generated SVGs to the output branch
             - name: push SVGs to the output branch
